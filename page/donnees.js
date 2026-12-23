@@ -1,7 +1,7 @@
 // Toutes les données de ton coach. Pour l’adapter à un coureur, on ne change que ce fichier.
 // Seuls date, athlete, checklist, courses, notes et seances sont obligatoires. Une rubrique sans données : la retirer, ne jamais inventer.
 // exemple : true pour la démo, false avec de vraies données. date : AAAA-MM-JJ, le jour de la mise à jour. saisie : "main" si aucune montre n’est reliée (facultatif) ; seances peut alors être vide.
-// athlete : sports, la liste de ce que la personne pratique, parmi course, trail, velo, natation, renfo, rando, yoga ; prio, ce que la page met en avant : pied, velo, natation, renfo ou tout (facultatif) ; silhouette « coureuse », « coureur » ou « neutre » ; reveil « HH:MM » ; sommeil visé en heures ; plafondEF : cardio maximum en footing facile.
+// athlete : sports, la liste de ce que la personne pratique, parmi course, trail, velo, natation, renfo, rando, yoga ; prio, ce que la page met en avant : pied, velo, natation, renfo ou tout (facultatif) ; silhouette « coureuse », « coureur » ou « neutre » ; reveil « HH:MM » ; sommeil visé en heures ; plafondEF : cardio maximum en footing facile. fragiles : zones à ménager, facultatif, parmi Pied, Cheville, Mollets, Tibia, Genou, Cuisse, Hanche, Dos, Épaule, Autre.
 // seances : [date, sport, minutes, km, dénivelé, nom, cardio moyen], de la plus ancienne à la plus récente. sport : course, trail, rando, velo, natation, renfo, yoga ou autre. km de natation : 1,5 pour 1 500 m. dénivelé inconnu : null. cardio inconnu : null, et sans aucun cardio retire fcMax et plafondEF.
 // analyses : 3 séances au plus, sport facultatif, relatif : true si l’altitude part de 0 au départ. flux : [km, secondes par km, cardio, altitude], environ 150 points ; à défaut, étale les tours de la montre et cumule leur montée et leur descente.
 // sante : une ligne par nuit, sans trou, la dernière est celle d’aujourd’hui. vfc en ms, fc au repos en bpm, profond, rem et leger en minutes.
@@ -9,7 +9,8 @@
 // charge : [date, charge moyenne 7 jours, charge moyenne 28 jours], une ligne par jour.
 // jour : la séance du jour. profil : [minutes, intensité de 0 à 1]. plan : [date, sport, nom].
 // courses : profil [km, altitude] et ravitos [km, nom] sont facultatifs. chaussures : km parcourus (null si inconnu) et max conseillé. muscu, facultatif : [{d: date, n: nom, min: durée, e: [[exercice, [[répétitions, kilos], …]], …]}, …], seulement si la montre donne les exercices. prog, facultatif : le programme calculé par la page, {on: 1, j: jours possibles de 0 (lundi) à 6 (dimanche), l: jour de la sortie longue, q: jour de la séance dure, r: renfos par semaine de 0 à 2, ri: jours de renfo (facultatif), c: normal ou doux}. records : [distance, temps, date, ancien temps].
-// meteo.heures : [heure, °C, % de pluie, vent en km/h]. nutrition : grammes de protéines p, glucides g, lipides l.
+// meteo.heures : [heure, °C, % de pluie, vent en km/h]. nutrition : grammes de protéines p, glucides g, lipides l. cibles : null si la personne n’en a pas donné, ne jamais les calculer. repas et proteines peuvent être vides.
+// douleurs, facultatif : [{d: date, zone}], les gênes écrites dans les notes de la montre ces 10 derniers jours. La page adoucit le verdict.
 window.DONNEES = {
 "exemple": true,
 "date": "2026-12-22",
