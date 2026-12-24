@@ -16,6 +16,10 @@ Un tableau de bord sportif en français qui vit dans ton compte Claude : verdict
 
 Ouvre la démo, touche « Avoir le mien », copie le prompt et colle-le dans Claude.
 
+## La garder à jour
+
+Avec COROS ou Strava, touche « Synchroniser » sur l'accueil : la page lit tes séances et tes nuits elle-même, en lecture seule. Claude te demande ton accord la première fois. Ensuite, elle le fait aussi à l'ouverture s'il manque ta nuit ou ta journée. Ta nuit n'arrive qu'une fois la montre synchronisée avec son application.
+
 ## Ce que contient ce dépôt
 
 - `page/` : la page web, avec une athlète fictive
